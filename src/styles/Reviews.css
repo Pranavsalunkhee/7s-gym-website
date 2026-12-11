@@ -1,0 +1,339 @@
+
+.reviews {
+  position: relative;
+  width: 100%;
+  padding: 120px 6%;
+  background: #080a0d;
+  overflow: hidden;
+}
+
+.reviews-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Section Header */
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.reviews-subtitle {
+  display: block;
+  color: #ffd600;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.reviews-heading {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(42px, 6vw, 95px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.reviews-heading span {
+  color: #ffd600;
+}
+
+.reviews-description {
+  max-width: 600px;
+  margin: 20px auto;
+  color: #a3a3a3;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Google Branding */
+
+.reviews-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.google-letter {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  background: conic-gradient(
+    #4285f4 0deg 100deg,
+    #34a853 100deg 190deg,
+    #fbbc05 190deg 250deg,
+    #ea4335 250deg 320deg,
+    #4285f4 320deg
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Carousel */
+
+.reviews-carousel {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.reviews-card-container {
+  overflow: hidden;
+}
+
+.review-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  padding: 45px;
+  background: linear-gradient(
+    145deg,
+    #1c1c1c,
+    #111111
+  );
+  border: 1px solid #303030;
+  border-top: 3px solid #ffd600;
+}
+
+/* Quote Icon */
+
+.review-quote {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: rgba(255, 214, 0, 0.12);
+}
+
+.review-placeholder {
+  align-self: flex-start;
+  color: #a3a3a3;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+/* Stars */
+
+.review-stars {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 30px;
+}
+
+.review-star-filled {
+  color: #ffd600;
+  fill: #ffd600;
+}
+
+.review-star-empty {
+  color: #555555;
+  fill: transparent;
+}
+
+/* Review Text */
+
+.review-text {
+  position: relative;
+  flex: 1;
+  color: #dedede;
+  font-size: clamp(16px, 2vw, 23px);
+  line-height: 1.9;
+  font-weight: 500;
+}
+
+.review-divider {
+  height: 1px;
+  background: #333333;
+  margin: 30px 0;
+}
+
+/* Customer */
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #ffd600;
+  color: #080a0d;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.review-author h3 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.review-author p {
+  margin-top: 5px;
+  color: #999999;
+  font-size: 12px;
+}
+
+/* Navigation */
+
+.reviews-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.review-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #383838;
+  background: transparent;
+  color: #ffd600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.review-arrow:hover {
+  background: #ffd600;
+  border-color: #ffd600;
+  color: #080a0d;
+}
+
+.review-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #444444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.review-dot-active {
+  width: 28px;
+  border-radius: 10px;
+  background: #ffd600;
+}
+
+/* Bottom Button */
+
+.reviews-bottom {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.reviews-bottom p {
+  color: #a3a3a3;
+  font-size: 14px;
+}
+
+.reviews-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px 28px;
+  border: 1px solid #ffd600;
+  color: #ffd600;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.reviews-button:hover {
+  background: #ffd600;
+  color: #080a0d;
+}
+
+.review-arrow:focus-visible,
+.review-dot:focus-visible,
+.reviews-button:focus-visible {
+  outline: 2px solid #ffd600;
+  outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .reviews {
+    padding: 80px 6%;
+  }
+
+  .reviews-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .reviews-heading {
+    font-size: 45px;
+  }
+
+  .reviews-description {
+    font-size: 13px;
+  }
+
+  .review-card {
+    padding: 28px;
+    min-height: 300px;
+  }
+
+  .review-text {
+    font-size: 16px;
+  }
+
+  .review-quote {
+    width: 45px;
+    top: 15px;
+    right: 15px;
+  }
+
+  .review-arrow {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-arrow,
+  .review-dot,
+  .reviews-button {
+    transition: none;
+  }
+  .reviews,
+.reviews-header,
+.reviews-header > *,
+.reviews-carousel,
+.review-card {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+}
+
