@@ -160,7 +160,9 @@ function Hero() {
           src={hanumanCutout}
           alt="Hanuman Ji in meditation"
           className="hero-character"
+
         />
+        
       </div>
 
       {/* Cinematic Gradient */}
