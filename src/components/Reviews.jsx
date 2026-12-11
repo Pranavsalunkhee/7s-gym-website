@@ -25,7 +25,7 @@ const reviews = [
   {
     id: 1,
     name: "Nitin Genji",
-    rating: null,
+    rating: 5,
     review:
       "Space Seven Fitness is an outstanding gym that truly excels in providing a top-notch fitness experience. The well-priced couple packages make it perfect for partners looking to get fit together.",
     placeholder: false,
@@ -33,7 +33,7 @@ const reviews = [
   {
     id: 2,
     name: "Shubham Pagare",
-    rating: null,
+    rating: 5,
     review:
       "Space Seven Fitness is a fantastic gym! It has well-priced couple packages, making it great for partners. The gym is spacious and has a great atmosphere. Everything is clean, including the sanitized restrooms.",
     placeholder: false,
@@ -41,7 +41,7 @@ const reviews = [
   {
     id: 3,
     name: "Pratik Pisal",
-    rating: null,
+    rating: 5,
     review:
       "Absolutely amazing gym! The place is spacious, well-maintained, and has such a great vibe. The moment you walk in, you feel motivated to push yourself harder and give your best during every workout.",
     placeholder: false,
@@ -49,7 +49,7 @@ const reviews = [
   {
     id: 4,
     name: "Pushkar Dalavi",
-    rating: null,
+    rating: 5,
     review:
       "Space Seven Fitness is an excellent gym! They have many package options at great prices. The area is clean, and the restrooms are always sanitized. It’s easy to get there, and trainers are available to help. They are very knowledgeable and create a great atmosphere. Plus, the equipment is high quality! I love working out here!",
     placeholder: false,
@@ -57,7 +57,7 @@ const reviews = [
   {
     id: 5,
     name: "Pulakeshi Salunkhe (DosxNova)",
-    rating: null,
+    rating: 5,
     review:
       "Exceptional quality of all the equipment and personnel training at the place. Came with a goal and got exactly what I needed at perfect pricing. Drop a visit to check out the place.",
     placeholder: false,
@@ -65,7 +65,7 @@ const reviews = [
   {
     id: 6,
     name: "Prithviraj Bhoite",
-    rating: null,
+    rating: 5,
     review:
       "Been working out from the day one since the gym opened and must say the equipments are top notch and it is equipped with variety of machines and also includes steam and equipment for hyrox. I would suggest it to all rhe people irrespective of age. The staff and trainers are also poilte and help you with training if needed.",
     placeholder: false,
@@ -73,7 +73,7 @@ const reviews = [
   {
     id: 7,
     name: "Sumit Chavan",
-    rating: null,
+    rating: 5   ,
     review:
       "I’ve visited quite a few gyms, and this is definitely one of the better ones. The 6,000 sq. ft. space is spacious, clean, and never feels overcrowded.",
     placeholder: false,
@@ -81,7 +81,7 @@ const reviews = [
   {
     id: 8,
     name: "Shravan Bodhe",
-    rating: null,
+    rating: 5,
     review:
       "I am from Pune and I was not expecting place with having so many amenities.. Steam bath, diet cafe, hirox training.. and mainly place for parking.. too good.. value for money..",
     placeholder: false,
@@ -89,6 +89,19 @@ const reviews = [
 ];
 
 function Reviews() {
+    useEffect(() => {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const interval = setInterval(() => {
+    setActiveIndex((prev) => (prev + 1) % reviews.length);
+  }, 4000);
+
+  return () => clearInterval(interval);
+}, []);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);

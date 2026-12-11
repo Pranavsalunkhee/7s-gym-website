@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/images/logo.png";
@@ -14,31 +14,13 @@ const navLinks = [
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () =>
-      window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-black/90 backdrop-blur-xl border-b border-primary/20"
-          : "bg-transparent"
-      }`}
+      className="fixed top-0 left-0 w-full z-50 bg-transparent"
     >
       <nav className="max-w-[1600px] mx-auto px-5 md:px-12 h-24 flex items-center justify-between">
 
@@ -46,7 +28,7 @@ function Navbar() {
         <a href="#home" aria-label="Gym home">
           <img
             src={logo}
-            alt="Gym Logo"
+            alt="Space Seven Fitness Logo"
             className="w-20 md:w-24 object-contain"
           />
         </a>
@@ -82,6 +64,7 @@ function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
@@ -89,6 +72,7 @@ function Navbar() {
         >
           {isOpen ? <X size={32} /> : <Menu size={32} />}
         </button>
+
       </nav>
 
       {/* Mobile Navigation */}
@@ -102,6 +86,7 @@ function Navbar() {
             className="lg:hidden bg-black/95 backdrop-blur-xl overflow-hidden border-b border-primary/20"
           >
             <div className="flex flex-col gap-6 px-8 py-8">
+
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
@@ -110,7 +95,7 @@ function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.07 }}
                   onClick={() => setIsOpen(false)}
-                  className="text-xl font-heading uppercase tracking-wider hover:text-primary transition-colors"
+                  className="text-xl font-heading uppercase tracking-wider text-white hover:text-primary transition-colors"
                 >
                   {link.name}
                 </motion.a>
@@ -124,6 +109,7 @@ function Navbar() {
                 Join Now
                 <ArrowUpRight size={20} />
               </a>
+
             </div>
           </motion.div>
         )}
